@@ -92,6 +92,12 @@ When investigating a feature or bug, do not assume the problem belongs only to t
 
 Inspect both repositories when necessary.
 
+## Operations Engineering
+
+Use the [Operations Engineering guide](docs/operations-engineering.md) as the shared reference for
+the menu paths, entity relationships, DFI and Rahkaran data ownership, and schematics. Update it
+when work on this feature establishes or changes behavior or rules that need to be documented.
+
 ## Rahkaran and DFI ownership in Sales Order Management
 
 For the Sales Order Management feature, Rahkaran remains the source of truth for Rahkaran-owned
@@ -390,7 +396,11 @@ Prefer consistency with the existing codebase.
 
 Do not refactor unrelated code while solving a specific problem.
 
-## Service documentation
+## Project and service documentation
+
+When a task establishes or changes a business rule, data relationship, ownership boundary, or
+workflow that users or maintainers need to know, update the relevant project documentation as part
+of the same task.
 
 Whenever adding a frontend or backend service, include concise in-code documentation explaining its
 responsibility and main logic. Document its data sources, read/write behavior, and significant business
