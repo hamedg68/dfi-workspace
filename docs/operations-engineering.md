@@ -14,6 +14,7 @@
 | انبارها | `/warehouses` | دکمهٔ «خطوط تولید» در ردیف انبار، خطوط همان انبار را نشان می‌دهد. |
 | خطوط تولید | `/productionLines` | دکمهٔ «ماشین‌ها» در ردیف خط، ماشین‌های همان خط را نشان می‌دهد. |
 | ماشین‌ها | `/machines` | فهرست ماشین‌ها و خط تولید هر ماشین |
+| دستگاه‌ها (نگهداری و تعمیرات) | `/devices` | در فرم ثبت یا ویرایش، خط تولید را از فهرست جست‌وجوپذیر همراه با نام انبار انتخاب کنید. خط در جدول دستگاه‌ها و خط و انبار در جزئیات دستگاه نمایش داده می‌شوند. |
 
 [تعریف منوی مهندسی عملیات](../dfi-web/src/components/general/menuConfig.js) · [صفحهٔ صورت مواد](../dfi-web/src/components/engineering/parts/parts.jsx) · [صفحهٔ ایستگاه‌های کاری](../dfi-web/src/components/engineering/workStations/workStations.jsx)
 
@@ -27,6 +28,7 @@
 | --- | --- | --- | --- |
 | انبار | خط تولید | یک‌به‌چند | `prd.ProductionLine.WareHouseId` به `eng.WareHouses.Id` |
 | خط تولید | ماشین | یک‌به‌چند | `prd.Machine.ProductionLineId` به `prd.ProductionLine.Id` |
+| خط تولید | دستگاه نگهداری و تعمیرات | یک‌به‌چند با والد اختیاری | `mtn.Device.ProductionLineId` به `prd.ProductionLine.Id` |
 | مرکز هزینه | ایستگاه کاری | یک‌به‌چند | `eng.WorkStations.CostCenterId` |
 | ایستگاه کاری | عملکرد | یک‌به‌چند | `eng.Operations.WorkStationId` به `eng.WorkStations.Id` |
 | مرکز هزینه | انبار | یک‌به‌چند با والد اختیاری | `eng.WareHouses.CostCenterId` |
@@ -34,6 +36,8 @@
 مرجع مراکز هزینه، جدول `GNR3.CostCenter` در راهکاران است. DFI شناسهٔ مرکز هزینه را در ایستگاه یا انبار ذخیره می‌کند و برنامه پیوند بین دو پایگاه داده را با همین شناسه برقرار می‌کند. مقدار `CostCenterId` در ایستگاه اجباری و در انبار اختیاری است. [مدل مرکز هزینه](../dfi-api/Models/Rahkaran/DrajeContext.cs) · [فیلتر ایستگاه‌ها بر اساس مرکز هزینه](../dfi-api/Controllers/Engineering/WorkstationController.cs) · [خواندن مرکز هزینهٔ انبار](../dfi-api/Controllers/Engineering/WareHouseController.cs)
 
 اتصال انبار به خط تولید، خط تولید به ماشین و ایستگاه کاری به عملکرد با کلید خارجی در پایگاه دادهٔ DFI برقرار است. [مدل خط تولید](../dfi-api/Models/Production/ProductionLine.cs) · [مدل ماشین](../dfi-api/Models/Production/Machine.cs) · [مدل عملکرد](../dfi-api/Models/Engineering/Operation.cs)
+
+در صفحهٔ «دستگاه‌ها»، انتخاب خط تولید اختیاری است و می‌توان آن را تغییر داد یا پاک کرد. انبار از خط انتخاب‌شده خوانده می‌شود. اگر خط تولید حذف شود، دستگاه و سوابق نگهداری آن باقی می‌مانند و انتساب خط پاک می‌شود. این انتخاب روی رکورد دستگاه در بخش نگهداری و تعمیرات ذخیره می‌شود. فهرست «ماشین‌ها» در مهندسی عملیات از رکوردهای `prd.Machine` خوانده می‌شود. [فرم دستگاه](../dfi-web/src/components/maintenance/devices/deviceForm.jsx) · [کلید خارجی دستگاه](../dfi-api/Models/Maintenance/MaintenanceContext.cs)
 
 ## شماتیک و عملکرد
 
